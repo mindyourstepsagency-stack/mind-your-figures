@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Hoofdcontroller rules
+- Data lives in Lovable Cloud tables bookings, leads, trades, each owned by user_id with RLS; never localStorage. Why: numbers must persist and sync across devices.
+- Live sync via `useLiveSync` in src/lib/data.ts (postgres_changes → invalidate query). Why: one place for realtime subscriptions.
+- Money/trade maths lives in src/lib/finance.ts with tests in src/test/finance.test.ts. Why: keeps rules testable.
+- Cockpit pages sit under src/routes/_authenticated/ (ssr:false gate). Why: session is client-side.

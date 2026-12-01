@@ -10,33 +10,84 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedLiRouteImport } from './routes/_authenticated/li'
+import { Route as AuthenticatedMysRouteImport } from './routes/_authenticated/mys'
+import { Route as AuthenticatedOverzichtRouteImport } from './routes/_authenticated/overzicht'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedLiRoute = AuthenticatedLiRouteImport.update({
+  id: '/li',
+  path: '/li',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMysRoute = AuthenticatedMysRouteImport.update({
+  id: '/mys',
+  path: '/mys',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOverzichtRoute = AuthenticatedOverzichtRouteImport.update({
+  id: '/overzicht',
+  path: '/overzicht',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/li': typeof AuthenticatedLiRoute
+  '/mys': typeof AuthenticatedMysRoute
+  '/overzicht': typeof AuthenticatedOverzichtRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/li': typeof AuthenticatedLiRoute
+  '/mys': typeof AuthenticatedMysRoute
+  '/overzicht': typeof AuthenticatedOverzichtRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/li': typeof AuthenticatedLiRoute
+  '/_authenticated/mys': typeof AuthenticatedMysRoute
+  '/_authenticated/overzicht': typeof AuthenticatedOverzichtRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/auth' | '/li' | '/mys' | '/overzicht'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/auth' | '/li' | '/mys' | '/overzicht'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/li'
+    | '/_authenticated/mys'
+    | '/_authenticated/overzicht'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +99,63 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/li': {
+      id: '/_authenticated/li'
+      path: '/li'
+      fullPath: '/li'
+      preLoaderRoute: typeof AuthenticatedLiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mys': {
+      id: '/_authenticated/mys'
+      path: '/mys'
+      fullPath: '/mys'
+      preLoaderRoute: typeof AuthenticatedMysRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/overzicht': {
+      id: '/_authenticated/overzicht'
+      path: '/overzicht'
+      fullPath: '/overzicht'
+      preLoaderRoute: typeof AuthenticatedOverzichtRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedLiRoute: typeof AuthenticatedLiRoute
+  AuthenticatedMysRoute: typeof AuthenticatedMysRoute
+  AuthenticatedOverzichtRoute: typeof AuthenticatedOverzichtRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedLiRoute: AuthenticatedLiRoute,
+  AuthenticatedMysRoute: AuthenticatedMysRoute,
+  AuthenticatedOverzichtRoute: AuthenticatedOverzichtRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
