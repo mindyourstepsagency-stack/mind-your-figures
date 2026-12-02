@@ -34,3 +34,5 @@ use the editor.
 - Live sync via `useLiveSync` in src/lib/data.ts (postgres_changes → invalidate query). Why: one place for realtime subscriptions.
 - Money/trade maths lives in src/lib/finance.ts with tests in src/test/finance.test.ts. Why: keeps rules testable.
 - Cockpit pages sit under src/routes/_authenticated/ (ssr:false gate). Why: session is client-side.
+- Work timer: rules in src/lib/timer.ts (tested in src/test/timer.test.ts), state in WorkTimerProvider; sessions saved to table work_sessions; WorkGate locks cockpit pages while the timer is off. Why: worked time must be trusted and synced.
+- Pipeline stage colours live in src/lib/stages.ts; MYS stage selection is the `stage` URL search param (sidebar PipelineRail links to it). Why: shareable, one source.

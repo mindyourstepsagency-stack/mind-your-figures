@@ -54,6 +54,8 @@ export type Database = {
           contact: string | null
           created_at: string
           id: string
+          next_action: string
+          next_action_date: string | null
           notes: string | null
           problem: string | null
           sector: string | null
@@ -70,6 +72,8 @@ export type Database = {
           contact?: string | null
           created_at?: string
           id?: string
+          next_action?: string
+          next_action_date?: string | null
           notes?: string | null
           problem?: string | null
           sector?: string | null
@@ -85,6 +89,8 @@ export type Database = {
           contact?: string | null
           created_at?: string
           id?: string
+          next_action?: string
+          next_action_date?: string | null
           notes?: string | null
           problem?: string | null
           sector?: string | null
@@ -133,6 +139,34 @@ export type Database = {
           pnl?: number
           r_result?: number
           traded_on?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      work_sessions: {
+        Row: {
+          created_at: string
+          ended_at: string | null
+          id: string
+          seconds: number
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ended_at?: string | null
+          id?: string
+          seconds?: number
+          started_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          ended_at?: string | null
+          id?: string
+          seconds?: number
+          started_at?: string
           user_id?: string
         }
         Relationships: []

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedCursusRouteImport } from './routes/_authenticated/cursus'
 import { Route as AuthenticatedLiRouteImport } from './routes/_authenticated/li'
 import { Route as AuthenticatedMysRouteImport } from './routes/_authenticated/mys'
 import { Route as AuthenticatedOverzichtRouteImport } from './routes/_authenticated/overzicht'
@@ -29,6 +30,11 @@ const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCursusRoute = AuthenticatedCursusRouteImport.update({
+  id: '/cursus',
+  path: '/cursus',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedLiRoute = AuthenticatedLiRouteImport.update({
   id: '/li',
@@ -49,6 +55,7 @@ const AuthenticatedOverzichtRoute = AuthenticatedOverzichtRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cursus': typeof AuthenticatedCursusRoute
   '/li': typeof AuthenticatedLiRoute
   '/mys': typeof AuthenticatedMysRoute
   '/overzicht': typeof AuthenticatedOverzichtRoute
@@ -56,6 +63,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cursus': typeof AuthenticatedCursusRoute
   '/li': typeof AuthenticatedLiRoute
   '/mys': typeof AuthenticatedMysRoute
   '/overzicht': typeof AuthenticatedOverzichtRoute
@@ -65,20 +73,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/cursus': typeof AuthenticatedCursusRoute
   '/_authenticated/li': typeof AuthenticatedLiRoute
   '/_authenticated/mys': typeof AuthenticatedMysRoute
   '/_authenticated/overzicht': typeof AuthenticatedOverzichtRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/li' | '/mys' | '/overzicht'
+  fullPaths: '/' | '/auth' | '/cursus' | '/li' | '/mys' | '/overzicht'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/li' | '/mys' | '/overzicht'
+  to: '/' | '/auth' | '/cursus' | '/li' | '/mys' | '/overzicht'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/cursus'
     | '/_authenticated/li'
     | '/_authenticated/mys'
     | '/_authenticated/overzicht'
@@ -113,6 +123,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/cursus': {
+      id: '/_authenticated/cursus'
+      path: '/cursus'
+      fullPath: '/cursus'
+      preLoaderRoute: typeof AuthenticatedCursusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/li': {
       id: '/_authenticated/li'
       path: '/li'
@@ -138,12 +155,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCursusRoute: typeof AuthenticatedCursusRoute
   AuthenticatedLiRoute: typeof AuthenticatedLiRoute
   AuthenticatedMysRoute: typeof AuthenticatedMysRoute
   AuthenticatedOverzichtRoute: typeof AuthenticatedOverzichtRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCursusRoute: AuthenticatedCursusRoute,
   AuthenticatedLiRoute: AuthenticatedLiRoute,
   AuthenticatedMysRoute: AuthenticatedMysRoute,
   AuthenticatedOverzichtRoute: AuthenticatedOverzichtRoute,
