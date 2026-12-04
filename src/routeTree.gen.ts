@@ -16,6 +16,9 @@ import { Route as AuthenticatedCursusRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedLiRouteImport } from './routes/_authenticated/li'
 import { Route as AuthenticatedMysRouteImport } from './routes/_authenticated/mys'
 import { Route as AuthenticatedOverzichtRouteImport } from './routes/_authenticated/overzicht'
+import { Route as AuthenticatedMysColdcallsRouteImport } from './routes/_authenticated/mys_.coldcalls'
+import { Route as AuthenticatedMysKennisbankRouteImport } from './routes/_authenticated/mys_.kennisbank'
+import { Route as AuthenticatedMysKlantplanRouteImport } from './routes/_authenticated/mys_.klantplan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,6 +54,24 @@ const AuthenticatedOverzichtRoute = AuthenticatedOverzichtRouteImport.update({
   path: '/overzicht',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMysColdcallsRoute =
+  AuthenticatedMysColdcallsRouteImport.update({
+    id: '/mys_/coldcalls',
+    path: '/mys/coldcalls',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMysKennisbankRoute =
+  AuthenticatedMysKennisbankRouteImport.update({
+    id: '/mys_/kennisbank',
+    path: '/mys/kennisbank',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMysKlantplanRoute =
+  AuthenticatedMysKlantplanRouteImport.update({
+    id: '/mys_/klantplan',
+    path: '/mys/klantplan',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,6 +80,9 @@ export interface FileRoutesByFullPath {
   '/li': typeof AuthenticatedLiRoute
   '/mys': typeof AuthenticatedMysRoute
   '/overzicht': typeof AuthenticatedOverzichtRoute
+  '/mys/coldcalls': typeof AuthenticatedMysColdcallsRoute
+  '/mys/kennisbank': typeof AuthenticatedMysKennisbankRoute
+  '/mys/klantplan': typeof AuthenticatedMysKlantplanRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -67,6 +91,9 @@ export interface FileRoutesByTo {
   '/li': typeof AuthenticatedLiRoute
   '/mys': typeof AuthenticatedMysRoute
   '/overzicht': typeof AuthenticatedOverzichtRoute
+  '/mys/coldcalls': typeof AuthenticatedMysColdcallsRoute
+  '/mys/kennisbank': typeof AuthenticatedMysKennisbankRoute
+  '/mys/klantplan': typeof AuthenticatedMysKlantplanRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,12 +104,33 @@ export interface FileRoutesById {
   '/_authenticated/li': typeof AuthenticatedLiRoute
   '/_authenticated/mys': typeof AuthenticatedMysRoute
   '/_authenticated/overzicht': typeof AuthenticatedOverzichtRoute
+  '/_authenticated/mys_/coldcalls': typeof AuthenticatedMysColdcallsRoute
+  '/_authenticated/mys_/kennisbank': typeof AuthenticatedMysKennisbankRoute
+  '/_authenticated/mys_/klantplan': typeof AuthenticatedMysKlantplanRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/cursus' | '/li' | '/mys' | '/overzicht'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/cursus'
+    | '/li'
+    | '/mys'
+    | '/overzicht'
+    | '/mys/coldcalls'
+    | '/mys/kennisbank'
+    | '/mys/klantplan'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/cursus' | '/li' | '/mys' | '/overzicht'
+  to:
+    | '/'
+    | '/auth'
+    | '/cursus'
+    | '/li'
+    | '/mys'
+    | '/overzicht'
+    | '/mys/coldcalls'
+    | '/mys/kennisbank'
+    | '/mys/klantplan'
   id:
     | '__root__'
     | '/'
@@ -92,6 +140,9 @@ export interface FileRouteTypes {
     | '/_authenticated/li'
     | '/_authenticated/mys'
     | '/_authenticated/overzicht'
+    | '/_authenticated/mys_/coldcalls'
+    | '/_authenticated/mys_/kennisbank'
+    | '/_authenticated/mys_/klantplan'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -151,6 +202,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOverzichtRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/mys_/coldcalls': {
+      id: '/_authenticated/mys_/coldcalls'
+      path: '/mys/coldcalls'
+      fullPath: '/mys/coldcalls'
+      preLoaderRoute: typeof AuthenticatedMysColdcallsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mys_/kennisbank': {
+      id: '/_authenticated/mys_/kennisbank'
+      path: '/mys/kennisbank'
+      fullPath: '/mys/kennisbank'
+      preLoaderRoute: typeof AuthenticatedMysKennisbankRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mys_/klantplan': {
+      id: '/_authenticated/mys_/klantplan'
+      path: '/mys/klantplan'
+      fullPath: '/mys/klantplan'
+      preLoaderRoute: typeof AuthenticatedMysKlantplanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -159,6 +231,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLiRoute: typeof AuthenticatedLiRoute
   AuthenticatedMysRoute: typeof AuthenticatedMysRoute
   AuthenticatedOverzichtRoute: typeof AuthenticatedOverzichtRoute
+  AuthenticatedMysColdcallsRoute: typeof AuthenticatedMysColdcallsRoute
+  AuthenticatedMysKennisbankRoute: typeof AuthenticatedMysKennisbankRoute
+  AuthenticatedMysKlantplanRoute: typeof AuthenticatedMysKlantplanRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -166,6 +241,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLiRoute: AuthenticatedLiRoute,
   AuthenticatedMysRoute: AuthenticatedMysRoute,
   AuthenticatedOverzichtRoute: AuthenticatedOverzichtRoute,
+  AuthenticatedMysColdcallsRoute: AuthenticatedMysColdcallsRoute,
+  AuthenticatedMysKennisbankRoute: AuthenticatedMysKennisbankRoute,
+  AuthenticatedMysKlantplanRoute: AuthenticatedMysKlantplanRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

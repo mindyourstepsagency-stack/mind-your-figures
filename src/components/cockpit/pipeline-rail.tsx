@@ -8,7 +8,13 @@ import { STAGE_COLOR } from "@/lib/stages";
 export function PipelineRail() {
   const { data: leads = [] } = useQuery(leadsQuery);
   return (
-    <div>
+    <div className="space-y-5">
+      <ul className="space-y-0.5">
+        {([["/mys/klantplan", "Klantplan"], ["/mys/kennisbank", "Kennisbank"], ["/mys/coldcalls", "Cold calls"]] as const).map(([to, label]) => (
+          <li key={to}><Link to={to} className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-foreground" activeProps={{ className: "bg-sidebar-accent !text-foreground" }}>{label}</Link></li>
+        ))}
+      </ul>
+      <div>
       <div className="mb-2 px-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Pipeline</div>
       <ul className="space-y-0.5">
         {STAGES.map((s) => {
@@ -27,6 +33,7 @@ export function PipelineRail() {
           );
         })}
       </ul>
+      </div>
     </div>
   );
 }

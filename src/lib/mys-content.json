@@ -1,0 +1,404 @@
+{
+ "kb": [
+  {
+   "cat": "Basis",
+   "title": "Wat is MindYourStep (MYS) en wat is het doel?",
+   "text": "MindYourStep is een Belgisch bureau voor <b>Business Systems Intelligence</b>. Het doel: bij KMO's vinden waar tijd, geld en informatie verloren gaan, niet in het werk zelf maar <b>tussen de stappen</b> (overdrachten, dubbel invoeren, vergeten opvolging), en dat oplossen met precies de systemen die nodig zijn. Kernregel: eerst begrijpen, dan ingrijpen. Hoofdsite: mindyoursteps.life."
+  },
+  {
+   "cat": "Basis",
+   "title": "Business Systems Intelligence",
+   "text": "Inzicht in hoe de systemen en werkstappen van een bedrijf samenwerken: welke informatie waar staat, wie wat doet en waar het vastloopt. Dit is de diagnose vooraf, zodat automatisering iets oplost dat echt een probleem is."
+  },
+  {
+   "cat": "Basis",
+   "title": "Need first, technology later",
+   "text": "Technologie is het middel, niet het doel. Er wordt pas gebouwd nadat probleem, oorzaak en impact zijn vastgesteld. Niet nodig = niet bouwen."
+  },
+  {
+   "cat": "Basis",
+   "title": "Eén oplossing tegelijk",
+   "text": "Geen volgende oplossing voordat de vorige stabiel werkt en gemeten is. Zo blijft het overzichtelijk voor de klant en is het effect meetbaar."
+  },
+  {
+   "cat": "Basis",
+   "title": "Doelgroep en eerste klant",
+   "text": "Belgische KMO's van ca. 10–100 medewerkers. Alle diensten zijn beschikbaar; de automation moet werken naar wat de klant nodig heeft. Eerste klantbranche: zonwering. Taal van de content: Engels."
+  },
+  {
+   "cat": "Basis",
+   "title": "Huisstijl en toon",
+   "text": "Navy #0A1420 en teal #2FD9A8, logo lint-S. Toon: rustig, zakelijk, analytisch, niet hypey. Geen verzonnen cases of cijfers; illustraties zijn schematisch."
+  },
+  {
+   "cat": "Automation",
+   "title": "Wat is automation?",
+   "text": "Software die een handmatige taak zelf uitvoert zodra iets gebeurt (de trigger), volgens vaste regels. Voorbeeld: een klant vult een formulier in, waarna het contact wordt aangemaakt, een bevestiging wordt gestuurd en een taak klaarstaat. Het bespaart tijd en voorkomt vergeten stappen. Automation is niet hetzelfde als AI: AI mag een stap slim invullen, de automation voert uit."
+  },
+  {
+   "cat": "Automation",
+   "title": "Workflow",
+   "text": "Een reeks stappen die automatisch na elkaar lopen, van trigger tot resultaat. Bij MYS: Lead-kwalificatie, Afspraak-reminders en Follow-up."
+  },
+  {
+   "cat": "Automation",
+   "title": "Trigger",
+   "text": "De gebeurtenis die een automation start: een nieuwe lead, een geboekte afspraak of een voltooide afspraak."
+  },
+  {
+   "cat": "Automation",
+   "title": "Webhook",
+   "text": "Een web-adres waar een systeem een bericht naartoe stuurt zodra er iets gebeurt. GoHighLevel stuurt een webhook naar n8n en n8n verwerkt die, bijvoorbeeld op /webhook/mys-lead-ontvangen."
+  },
+  {
+   "cat": "Automation",
+   "title": "API en integratie",
+   "text": "Een API laat twee programma's met elkaar praten. Een integratie is zo'n koppeling in gebruik, bijvoorbeeld n8n dat via de GHL-API een contact bijwerkt."
+  },
+  {
+   "cat": "Automation",
+   "title": "Reminders en review-automation",
+   "text": "Reminders sturen 24 uur en 2 uur voor de afspraak een bericht om no-shows te beperken. Review-automation vraagt na de afspraak een review en herinnert na 7 dagen."
+  },
+  {
+   "cat": "Automation",
+   "title": "AI beslist niet alleen",
+   "text": "De AI geeft een beslissing of samenvatting terug; n8n voert de actie uit. Bij twijfel, boze of verwarde klanten neemt een mens over. AI-provider: Anthropic."
+  },
+  {
+   "cat": "Automation",
+   "title": "Conversation AI en voice-agent",
+   "text": "De chatbot en telefoonassistent in GHL. Ze kwalificeren, bevestigen naam, e-mail en telefoon, en bereiden een gratis diagnosegesprek van ca. 30 minuten voor. Na elk antwoord van de bezoeker volgt een vraag. Ze verzinnen geen prijzen."
+  },
+  {
+   "cat": "Systemen",
+   "title": "GoHighLevel (GHL)",
+   "text": "Het commerciële systeem: CRM, contacten, pipeline, communicatie (SMS/e-mail), agenda en opvolging. Alles aan de klantkant. GHL is niet de plek voor onderzoek of zware verwerking."
+  },
+  {
+   "cat": "Systemen",
+   "title": "n8n",
+   "text": "De automatiseringsmotor van MYS: workflows, AI-aanroepen, gegevensverwerking en koppelingen tussen systemen. Het is geen tweede CRM. n8n draait zelf gehost (Docker) of als n8n Cloud; beide zijn mogelijk."
+  },
+  {
+   "cat": "Systemen",
+   "title": "GHL versus n8n",
+   "text": "GHL beheert de klantrelatie en verkoop; n8n verwerkt en verbindt. GHL stuurt webhooks, n8n verwerkt ze met AI en schrijft terug via de API. Niet dubbel bouwen wat GHL al doet."
+  },
+  {
+   "cat": "Systemen",
+   "title": "Lovable en website-tool",
+   "text": "Gekozen tool voor de website: GoHighLevel (Lovable was het alternatief). De site heeft een formulier dat een GHL-contact maakt en een knop Plan een gesprek."
+  },
+  {
+   "cat": "Systemen",
+   "title": "Twilio en WhatsApp Business API",
+   "text": "Twilio verstuurt SMS. WhatsApp Business API vraagt Meta-verificatie en goedgekeurde sjablonen en komt pas na een werkende SMS/e-mail-versie."
+  },
+  {
+   "cat": "Systemen",
+   "title": "Supabase / PostgreSQL",
+   "text": "Eigen databank voor eigen data. Pas nodig als een klant het vraagt (V2/V3); niet nodig om V1 te verkopen."
+  },
+  {
+   "cat": "Systemen",
+   "title": "Location (sub-account) en credentials",
+   "text": "Elke klant krijgt een eigen GHL-Location naast het agency-account. Credentials zijn toegangssleutels (AI, GHL, Twilio, SMTP) en horen alleen in n8n, nooit in dit dashboard."
+  },
+  {
+   "cat": "Systemen",
+   "title": "PLACEHOLDER en JSON",
+   "text": "De workflow-bestanden zijn JSON en bevatten PLACEHOLDER-velden (credential-ID's, Twilio-nummer, from-e-mail, boekings- en reviewlink) die je invult voor je activeert."
+  },
+  {
+   "cat": "Systemen",
+   "title": "CRM, pipeline, stage, custom field",
+   "text": "CRM = klantenbestand. Pipeline = de stappen van een lead tot klant. Stage = één stap. Custom field = extra veld op de contact: urgentie, type_probleem, ai_samenvatting, voorkeur_kanaal, review_ontvangen."
+  },
+  {
+   "cat": "Diensten",
+   "title": "Volgorde van diensten",
+   "text": "Website, dan Booking, dan Automations, dan Onderhoud. Per klant kan de volgorde variëren, bijvoorbeeld website, dan onderhoud, dan automation."
+  },
+  {
+   "cat": "Diensten",
+   "title": "Website",
+   "text": "Eerste dienst: site met formulier en boekingsknop die aan GHL gekoppeld is."
+  },
+  {
+   "cat": "Diensten",
+   "title": "Booking",
+   "text": "Agenda, bevestiging, reminders 24u en 2u, review-verzoek en een pipeline-stage die de afspraak volgt."
+  },
+  {
+   "cat": "Diensten",
+   "title": "Automations",
+   "text": "De assistent (chat en telefoon), WhatsApp en maatwerk in n8n."
+  },
+  {
+   "cat": "Diensten",
+   "title": "Onderhoud",
+   "text": "Meten, monitoren en verbeteren; daarna pas het volgende probleem."
+  },
+  {
+   "cat": "Diensten",
+   "title": "Aanbod en prijzen (indicatief)",
+   "text": "Diagnostic ca. 500–1.500 euro, Implementation ca. 5.000–20.000+ euro, Intelligence ca. 500–2.500+ euro per maand. Nog niet bevestigd."
+  },
+  {
+   "cat": "Diensten",
+   "title": "V1, V2 en V3",
+   "text": "V1: verkoopbare klantflow met GHL en n8n. V2/V3: eigen data en eigen platform, pas als een klant het nodig heeft."
+  },
+  {
+   "cat": "Verkoop",
+   "title": "Sales traject",
+   "text": "Prospect, Outreach, Gesprek, Diagnose, Voorstel, dan de diensten en onderhoud. Elke lead staat op één stap."
+  },
+  {
+   "cat": "Verkoop",
+   "title": "Prospect, lead, klant",
+   "text": "Prospect = potentieel bedrijf met een pijnpunt. Lead = heeft gereageerd of contact. Klant = akkoord en gestart."
+  },
+  {
+   "cat": "Verkoop",
+   "title": "Outreach",
+   "text": "Gesprek starten zonder diensten of website te noemen; eerst het pijnpunt van het bedrijf."
+  },
+  {
+   "cat": "Verkoop",
+   "title": "Diagnosegesprek",
+   "text": "Gratis gesprek van ca. 30 minuten om probleem, oorzaak en impact vast te stellen. Alleen relevante vragen."
+  },
+  {
+   "cat": "Verkoop",
+   "title": "Voorstel",
+   "text": "Eén oplossing: het probleem, de oorzaak en wat er verandert."
+  },
+  {
+   "cat": "Verkoop",
+   "title": "Conversie en KPI",
+   "text": "Conversie = percentage leads dat klant wordt. KPI = kerncijfer. In het dashboard: leads, gesprek+, klanten en conversie."
+  },
+  {
+   "cat": "Data",
+   "title": "169-vragen framework",
+   "text": "Interne informatielijst, geen vragenlijst voor elke klant. Bepaalt wat al bekend is, wat onderzocht kan worden en wat klantinput vraagt. Statussen: FOUND, CUSTOMER_INPUT_REQUIRED, CUSTOMER_CONFIRMED, CUSTOMER_CORRECTED, CALCULATED, NOT_RELEVANT, UNKNOWN. Nog niet geautomatiseerd."
+  },
+  {
+   "cat": "Data",
+   "title": "Datamodel v0.1 / v0.2",
+   "text": "13 kernentiteiten. v0.2 voegt pattern_type, observation_event, idempotency, root_cause_certainty en capability_usage toe, en archiveert in plaats van te verwijderen."
+  },
+  {
+   "cat": "Data",
+   "title": "Fase 2–7 documenten",
+   "text": "Relaties, constraints (cross-tenant integriteit), events, permissions (default-deny, approval-regels), audit-log (append-only) en API-grens (JWT, fn_decide). Alleen voor het latere platform."
+  },
+  {
+   "cat": "Dashboard",
+   "title": "Onderdelen van dit dashboard",
+   "text": "Dashboard: cijfers, pipeline en grafieken. Leads: invoer en filters. Sales traject: stappen. GoHighLevel en n8n: takenlijsten. Campagnes: content. Kennisbank: uitleg. Klantplan: stelt uit de situatie van een klant een sales traject en workflow-voorstel samen. Data en koppeling: webhook-URL's, export, import."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Wat doet MindYourStep precies?",
+   "text": "Wij zoeken eerst waar in uw bedrijf tijd, geld en informatie verloren gaan (niet in het werk zelf maar tussen de stappen) en lossen dat dan gericht op, vaak met automatisering. Eerst begrijpen, dan ingrijpen."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Wat is automatisering, eenvoudig uitgelegd?",
+   "text": "Een taak die nu met de hand gebeurt, doet de software vanzelf zodra iets gebeurt. Voorbeeld: een klant vult een formulier in en het contact wordt aangemaakt, een bevestiging gaat weg en er staat een taak klaar."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Wat is het gratis gesprek en wat gebeurt er daarna?",
+   "text": "Een diagnosegesprek van ca. 30 minuten: we stellen het probleem, de oorzaak en de impact vast. Daarna volgt een voorstel met één oplossing (probleem, oorzaak, wat er verandert)."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Wat kost het?",
+   "text": "Indicatief: Diagnostic ca. 500–1.500 euro, Implementation ca. 5.000–20.000+ euro, Intelligence ca. 500–2.500+ euro per maand. <b>Deze bedragen zijn nog niet bevestigd:</b> leg ze eerst vast voor je een prijs noemt. De prijs hangt af van het probleem uit de diagnose."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Hoe lang duurt het voor het werkt?",
+   "text": "Er is nog geen vaste termijn vastgelegd; noem geen dagen of weken zonder dat te bevestigen. Wel: we bouwen één oplossing tegelijk en na de diagnose krijgt de klant een concrete planning."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Vervangt automatisering mijn medewerkers?",
+   "text": "Nee. Het doel is minder herinvoer, zoeken en opvolgen met de hand, zodat er meer tijd is voor werk met klantwaarde. Bij twijfel neemt altijd een mens over."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Werkt het met onze bestaande software?",
+   "text": "Vaak wel, via koppelingen (API of webhook) die n8n verwerkt. Dat hangt af van wat elk systeem toelaat; in de diagnose gaan we na welke systemen de klant gebruikt. Beloof niets zonder die check."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Is mijn data veilig en hoe zit het met privacy (GDPR)?",
+   "text": "De toegangssleutels staan in n8n, niet in het dashboard. <b>Nog te bevestigen voor je antwoordt:</b> waar de gegevens staan (GHL, n8n-hosting) en of er een verwerkersovereenkomst is. Geef geen absolute veiligheidsbelofte."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Beslist de AI zelf?",
+   "text": "Nee. De AI (Anthropic) stelt een kwalificatie of samenvatting voor, n8n voert de actie uit. Bij boze of verwarde klanten en twijfel neemt een mens over."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Wat heb ik nodig om te starten?",
+   "text": "Een aanspreekpunt, ca. 30 minuten voor het diagnosegesprek en inzicht in welke systemen u nu gebruikt. Verdere toegang bepalen we na de diagnose."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Wat als iets niet werkt of er een fout is?",
+   "text": "Onderhoud hoort bij het traject: meten, monitoren en verbeteren. Hoe support en reactietijd precies geregeld zijn, is nog niet vastgelegd; bevestig dat eerst."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Moet ik een contract of abonnement nemen?",
+   "text": "Dat is nog niet vastgelegd. Het aanbod Intelligence is indicatief een maandelijkse dienst; bevestig de voorwaarden voor je iets belooft."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Bouwen jullie ook websites?",
+   "text": "Ja, dat is meestal de eerste dienst. Websites worden in GoHighLevel gebouwd, met een formulier dat een GHL-contact aanmaakt en een knop Plan een gesprek."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Kunnen jullie afspraken en herinneringen regelen?",
+   "text": "Ja, via Booking: agenda en boekingslink, bevestiging, reminders 24 uur en 2 uur vooraf, en een review-verzoek na de afspraak met herinnering na 7 dagen."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Kunnen jullie WhatsApp gebruiken?",
+   "text": "Later. WhatsApp vraagt eerst Meta-verificatie en goedgekeurde sjablonen; nu kan het via SMS en e-mail."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Kunnen jullie een chatbot of telefoonassistent maken?",
+   "text": "Ja, in GoHighLevel: de assistent kwalificeert, bevestigt naam, e-mail en telefoon en boekt een gesprek. Hij verzint geen prijzen."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Voor welke bedrijven werken jullie?",
+   "text": "Belgische KMO's van ca. 10–100 medewerkers. De eerste focus is zonwering, maar alle diensten zijn beschikbaar naar gelang de klant."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Kan ik de resultaten zien?",
+   "text": "Ja, via meten in het onderhoud: leads, contact, klanten en conversie. Er worden geen verzonnen cijfers gebruikt; illustraties zijn schematisch."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Hoe leg ik n8n uit aan een klant?",
+   "text": "Als de motor achter de schermen die de stappen automatisch uitvoert en systemen met elkaar verbindt. De klant hoeft er niets mee te doen."
+  },
+  {
+   "cat": "GHL AI",
+   "title": "GHL AI: hoe stuur ik een opdracht?",
+   "text": "Splits elke opdracht in twee zones: <b>ACTIES</b> (wat uitgevoerd moet worden) en <b>CONTEXT</b> (achtergrond, niet uitvoeren). Regels: benoem afhankelijkheden (na actie 1), gebruik exacte pipeline- en stagenamen, telefoon altijd met landcode (+32), maximaal 5–8 acties per sessie, één sessie = één doel, context maximaal 10 bullets. Gebruik in Klantplan de knop GHL-opdracht maken."
+  },
+  {
+   "cat": "GHL AI",
+   "title": "GHL AI: wat kan het uitvoeren?",
+   "text": "Volgens de GHL AI zelf: contacten aanmaken, zoeken en updaten; opportunities aanmaken en updaten; pipelines en stages bekijken; agenda's, Conversation AI-bots, Voice AI-agenten, websites en funnels, e-mailtemplates, kennisbank en custom fields aanmaken; formulieren ophalen of indienen; campaigns en workflows ophalen; reviews beheren; facturen aanmaken; social posts plannen."
+  },
+  {
+   "cat": "GHL AI",
+   "title": "GHL AI: wat kan het niet?",
+   "text": "Volgens de GHL AI zelf: geen nieuwe sub-accounts (Locations) aanmaken (agency-niveau), workflows alleen uitlezen en niet aanmaken of bewerken, geen n8n beheren en geen WhatsApp Meta-verificatie. Gevolg: sub-account per klant (taak g4) maak je zelf; de pipeline kan de GHL AI alleen bekijken, dus die maak je zelf aan; n8n-workflows importeer je zelf. Niet door mij getest."
+  },
+  {
+   "cat": "GHL AI",
+   "title": "GHL AI: verplichte velden per actie",
+   "text": "<b>Contact:</b> voornaam, achternaam (e-mail en telefoon sterk aanbevolen), bedrijf, tags, bron, notities. <b>Opportunity:</b> contact (bestaat al of eerder in de sessie aangemaakt), pipeline, stage, naam, waarde, status Open/Won/Lost. <b>Agenda:</b> naam, type, duur, beschikbaarheid, buffer, locatie of meetinglink, bevestiging. <b>Bot:</b> naam, kanaal, toon, instructies (wat wel en niet), agenda-link, FAQ-URL, overdracht aan mens. <b>Website/funnel:</b> type, naam, doel, doelgroep, diensten, CTA-tekst, stijl, kleuren, logo. <b>Template:</b> type, naam, onderwerp, inhoud, personalisatie."
+  },
+  {
+   "cat": "GHL AI",
+   "title": "GHL AI: let op bij het voorbeeld-template",
+   "text": "De voorbeeldcontext in de gids van de GHL AI noemt rood en horeca. Gebruik jouw eigen context: navy/teal en jouw sector (nu zonwering). De opdracht die het dashboard maakt gebruikt jouw vastgelegde keuzes."
+  },
+  {
+   "cat": "Bezwaar",
+   "title": "Ik heb geen tijd",
+   "text": "Erken het en maak het klein: precies daarom bel ik kort. Het gesprek duurt ca. 30 minuten en gaat erom te vinden waar u tijd verliest. Stel een moment voor dat beter past. Vraag daarna: Wanneer hebt u wel even ruimte?"
+  },
+  {
+   "cat": "Bezwaar",
+   "title": "We hebben al een systeem of iemand die dat doet",
+   "text": "Vraag door in plaats van te pitchen: wat werkt goed en waar gaat nog iets met de hand? De diagnose kijkt naar de stappen tussen de systemen, niet naar het vervangen van wat al werkt."
+  },
+  {
+   "cat": "Bezwaar",
+   "title": "Stuur maar een mailtje",
+   "text": "Doe dat, maar vraag eerst: wat moet erin staan zodat het voor u nuttig is? Plan meteen een moment om het te bespreken, zodat de mail niet blijft liggen."
+  },
+  {
+   "cat": "Gratis website",
+   "title": "Wat is het gratis websiteaanbod?",
+   "text": "Een volledige website voor het bedrijf van de klant: ontworpen voor hun bedrijf, door ons gebouwd en online gezet, met hun naam, diensten en contactgegevens, ook goed zichtbaar op gsm. De klant betaalt enkel de domeinnaam."
+  },
+  {
+   "cat": "Gratis website",
+   "title": "Wat betaalt en doet de klant wel en niet?",
+   "text": "<b>Wel:</b> de domeinnaam betalen, info en materiaal aanleveren, feedback geven op het voorbeeld. <b>Niet:</b> niets betalen voor ontwerp en bouw, geen verplichting tot extra diensten, geen verrassingen: nieuwe diensten stellen we later apart samen en de klant zegt ja of nee."
+  },
+  {
+   "cat": "Gratis website",
+   "title": "Waarom is de website gratis? (het addertje)",
+   "text": "Eerlijk antwoord: MindYourStep is een bedrijf dat KMO's helpt met hun systemen en een website is de manier om kennis te maken en te laten zien wat we kunnen. Daarna kijken we samen met de klant naar nuttige diensten (online afspraken boeken, automatisaties, onderhoud); de klant beslist zelf, zonder verplichting. Zeg het open: wij doen dit niet uit liefdadigheid."
+  },
+  {
+   "cat": "Gratis website",
+   "title": "Proces van het websiteaanbod in 4 stappen",
+   "text": "1 <b>Akkoord</b>: vandaag beslist de klant of we starten. 2 <b>Intake</b>: korte vragenronde over logo, beelden, diensten en contact. 3 <b>Wij bouwen</b>: de klant ziet een voorbeeld en geeft feedback. 4 <b>Online</b>: na goedkeuring zetten we de website live. De klant ziet het resultaat vóór publicatie. Een doorlooptijd is nog niet vastgelegd; zeg die pas als je ze bevestigd hebt."
+  },
+  {
+   "cat": "Gratis website",
+   "title": "Wat gebeurt er bij een ja?",
+   "text": "Vandaag nog: een bevestiging per e-mail, de korte intake wordt ingepland en wij starten met het ontwerp. Noteer het e-mailadres tijdens het gesprek."
+  },
+  {
+   "cat": "Gratis website",
+   "title": "Presentatie gratis website: opbouw en timing",
+   "text": "Zeven slides: titel (1 min), agenda (2), wat u krijgt (3), het proces (3), waarom gratis (3), wat het kost (2), beslissing (3), samen ca. 17 minuten, terwijl slide 2 15 minuten zegt. Regels: beantwoord eerst vragen en vraag dan de beslissing; stel de vraag rechtstreeks en zwijg daarna; extra diensten NIET nu voorstellen. Bestand: MindYourStep_Gratis_Website_Voorstel_v2.pptx."
+  },
+  {
+   "cat": "Gratis website",
+   "title": "Vervolgdienst na de website: online afspraken boeken",
+   "text": "Slides 8 en 9 van de presentatie: klanten boeken zelf via een knop, bevestiging en herinneringen 24 uur en 2 uur vooraf, review-verzoek met herinnering na 7 dagen. Stappen: agenda, boekknop, berichten, review. Alleen tonen als de klant er zelf naar vraagt; prijs en doorlooptijd zijn nog niet vastgelegd."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Zijn er verborgen kosten bij de gratis website?",
+   "text": "Volgens het aanbod is de domeinnaam de enige kost, er is geen verplichting en nieuwe diensten worden apart voorgesteld. <b>Nog te bevestigen voor je antwoordt:</b> of hosting of jaarlijkse verlenging van de domeinnaam extra kost, en wat dat bedraagt."
+  },
+  {
+   "cat": "Klantvraag",
+   "title": "Wie is eigenaar van de website en het domein?",
+   "text": "Het adres van de website (zoals uwbedrijf.be) staat op naam van de klant en blijft van hen. <b>Nog te bevestigen:</b> wie de website zelf bezit en wat er gebeurt als de klant stopt; de presentatie zegt hier niets over."
+  }
+ ],
+ "scripts": [
+  {
+   "id": "automations",
+   "name": "Automations (diagnose)",
+   "desc": "Voor bedrijven waar aanvragen of tijd verloren gaan.",
+   "body": "1. Opening\nGoeiedag {contact}, met {naam} van {merk}. Heeft u een minuutje?\n\n2. Pijnpunt (nog geen diensten noemen)\nIk werk met bedrijven in {sector} en zie vaak dat er tijd of aanvragen verloren gaan tussen de stappen. Hoe gaat dat nu bij {bedrijf} met nieuwe aanvragen? {pijnpunt}\n\n3. Pitch (VAM)\nFeature: wij zoeken uit waar in uw bedrijf tijd, geld en informatie verloren gaan en zetten daar een systeem op.\nBenefit: zo volgt u aanvragen sneller op en doet het systeem het herhaalwerk.\nValue: u haalt meer afspraken uit dezelfde aanvragen en bespaart uren handwerk.\nCheck-in: herkent u dat bij {bedrijf}?\n\n4. Afspraak\nIk stel een gratis gesprek van ca. 30 minuten voor om te kijken waar het vastloopt. Past [dag] of [dag] beter?\n\n5. Afsluiten\nBedankt {contact}. Ik stuur u een bevestiging per SMS of e-mail."
+  },
+  {
+   "id": "website",
+   "name": "Gratis website",
+   "desc": "Voor bedrijven zonder (goede) website.",
+   "body": "1. Opening\nGoeiedag {contact}, met {naam} van {merk}. Heeft u een minuutje?\n\n2. Vraag\nHebt u al een website voor {bedrijf}? {pijnpunt}\n\n3. Aanbod (VAM)\nFeature: wij maken gratis een volledige website voor uw bedrijf: ontworpen, gebouwd en online gezet door ons.\nBenefit: uw klanten vinden u online, ook op gsm, zonder dat u er werk aan hebt.\nValue: u betaalt enkel de domeinnaam, het adres blijft van u en u hebt geen verplichting tot extra diensten.\nCheck-in: zou dat iets zijn voor {bedrijf}?\n\n4. Waarom gratis\nEerlijk: een website is onze manier om kennis te maken. Daarna bekijken we samen welke diensten nuttig zijn, en u beslist zelf, zonder verplichting.\n\n5. Afspraak\nIk stel een korte presentatie van ca. 15 minuten voor, met uitleg en ruimte voor vragen. Past [dag] of [dag]?\n\n6. Afsluiten\nBedankt {contact}. Ik stuur u een bevestiging per e-mail."
+  },
+  {
+   "id": "klaar",
+   "name": "Voorbeeldsite klaar",
+   "desc": "Als de voorbeeldwebsite al gebouwd is.",
+   "body": "1. Opening\nGoeiedag {contact}, met {naam} van {merk}. Heeft u een minuutje?\n\n2. Reden van mijn oproep\nIk heb voor {bedrijf} een voorbeeldwebsite klaargemaakt. Het ontwerp en de bouw zijn gratis. {pijnpunt}\n\n3. Pitch (VAM)\nFeature: de website is ontworpen en gebouwd voor {bedrijf}, met uw naam, uw diensten en uw contactgegevens.\nBenefit: u ziet meteen hoe uw bedrijf online kan overkomen, ook op gsm, zonder dat u er werk aan hebt gehad.\nValue: u beslist zelf of we verdergaan en u betaalt enkel de domeinnaam, zonder verplichting tot extra diensten.\nCheck-in: wilt u die even bekijken?\n\n4. Tijd inplannen om het te bekijken\nIk toon het u graag in een korte presentatie van ca. 15 minuten, met uitleg en ruimte voor vragen. Past [dag] om [uur] of [dag] om [uur] beter? Waar mag ik de bevestiging naartoe sturen?\n\n5. Afsluiten\nBedankt {contact}. Ik stuur u een bevestiging per e-mail met dag en uur. Tot dan!"
+  }
+ ]
+}
