@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, redirect, useLocation, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { GraduationCap, Gauge, LineChart, LogOut, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,6 +25,7 @@ const NAV = [
 
 function Layout() {
   const { user } = Route.useRouteContext();
+  const { pathname } = useLocation();
   const qc = useQueryClient();
   const navigate = useNavigate();
   async function signOut() {
@@ -54,7 +55,7 @@ function Layout() {
         ))}
         <div className="mt-6 hidden space-y-5 md:block">
           <WorkTimerWidget />
-          <PipelineRail />
+          {pathname.startsWith("/mys") && <PipelineRail />}
         </div>
         <div className="ml-auto mt-auto hidden space-y-3 pt-4 px-2 md:ml-0 md:block">
           <LiveDot />
