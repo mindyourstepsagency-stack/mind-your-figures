@@ -50,13 +50,20 @@ export type Database = {
       }
       leads: {
         Row: {
+          appointment_end: string | null
+          appointment_event_id: string | null
+          appointment_start: string | null
+          archived_at: string | null
+          archived_reason: string | null
           business: string
           contact: string | null
           created_at: string
+          email: string | null
           id: string
           next_action: string
           next_action_date: string | null
           notes: string | null
+          phone: string | null
           problem: string | null
           sector: string | null
           service: string
@@ -68,13 +75,20 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          appointment_end?: string | null
+          appointment_event_id?: string | null
+          appointment_start?: string | null
+          archived_at?: string | null
+          archived_reason?: string | null
           business: string
           contact?: string | null
           created_at?: string
+          email?: string | null
           id?: string
           next_action?: string
           next_action_date?: string | null
           notes?: string | null
+          phone?: string | null
           problem?: string | null
           sector?: string | null
           service?: string
@@ -85,13 +99,20 @@ export type Database = {
           value?: number
         }
         Update: {
+          appointment_end?: string | null
+          appointment_event_id?: string | null
+          appointment_start?: string | null
+          archived_at?: string | null
+          archived_reason?: string | null
           business?: string
           contact?: string | null
           created_at?: string
+          email?: string | null
           id?: string
           next_action?: string
           next_action_date?: string | null
           notes?: string | null
+          phone?: string | null
           problem?: string | null
           sector?: string | null
           service?: string

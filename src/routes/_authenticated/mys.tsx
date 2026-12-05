@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { CalendarClock, GripVertical, Trash2, X } from "lucide-react";
 import { STAGE_COLOR } from "@/lib/stages";
+import { isActiveLead } from "@/lib/coldcalls";
 import { bookingsQuery, leadsQuery, useDelete, useInsert, useLiveSync, useUpdate, type Lead } from "@/lib/data";
 import { SERVICES, SOURCES, STAGES, eur, totals } from "@/lib/finance";
 import { Kpi, PageHead, Panel, fieldCls } from "@/components/cockpit/ui";
@@ -35,7 +36,7 @@ function Mys() {
   const { data: bookings } = useSuspenseQuery(bookingsQuery);
   const t = totals(bookings, "mys");
   const clients = leads.filter((l) => l.stage === "Klant");
-  const open = leads.filter((l) => l.stage !== "Klant" && l.stage !== "Verloren");
+  const open = leads.filter(isActiveLead);
   const pipelineValue = open.reduce((s, l) => s + Number(l.value), 0);
   const conv = leads.length ? Math.round((clients.length / leads.length) * 100) : 0;
   const bySource = SOURCES.map((s) => ({ name: s, n: leads.filter((l) => l.source === s).length }));
@@ -51,16 +52,16 @@ function Mys() {
       </div>
 
       <Panel title="Pipeline" className="mt-4">
-        <Pipeline leads={leads} />
+        <Pipeline leads={leads.filter((l) => !l.archived_reason)} />
       </Panel>
 
-      <StageActions leads={leads} />
+      <StageActions leads={leads.filter((l) => !l.archived_reason)} />
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Panel title="Leads per stage">
           <div className="h-56">
             <ResponsiveContainer>
-              <BarChart data={STAGES.map((s) => ({ name: s, n: leads.filter((l) => l.stage === s).length }))}>
+              <BarChart data={STAGES.map((s) => ({ name: s, n: leads.filter((l) => !l.archived_reason && l.stage === s).length }))}>
                 <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
                 <YAxis allowDecimals={false} stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={28} />
                 <Tooltip {...tip} />
@@ -86,7 +87,7 @@ function Mys() {
       </div>
 
       <LeadForm />
-      <LeadTable leads={leads} />
+      <LeadTable leads={leads.filter((l) => !l.archived_reason)} />
     </>
   );
 }

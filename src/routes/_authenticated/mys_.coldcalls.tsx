@@ -1,8 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useState } from "react";
+import { Archive, Phone } from "lucide-react";
 import content from "@/lib/mys-content.json";
-import { leadsQuery, useUpdate } from "@/lib/data";
+import { leadsQuery, useUpdate, useLiveSync } from "@/lib/data";
+import { archiveCall, isActiveLead, type ArchiveReason } from "@/lib/coldcalls";
+import { CallBooking } from "@/components/cockpit/call-booking";
+import { CallArchive } from "@/components/cockpit/call-archive";
 import { fillScript } from "@/lib/klantplan";
 import { PageHead, Panel, fieldCls } from "@/components/cockpit/ui";
 import { Button } from "@/components/ui/button";
@@ -22,35 +27,45 @@ export const Route = createFileRoute("/_authenticated/mys_/coldcalls")({
 });
 
 const RESULTS: { r: string; patch: { stage?: string; next_action?: string } }[] = [
-  { r: "Geen gehoor", patch: { next_action: "Opnieuw bellen" } },
   { r: "Terugbellen", patch: { next_action: "Terugbellen" } },
   { r: "Interesse", patch: { stage: "Gesprek", next_action: "Diagnosegesprek plannen" } },
-  { r: "Geen interesse", patch: { stage: "Verloren" } },
 ];
 
 function ColdCalls() {
+  useLiveSync(["leads"]);
+  const [view, setView] = useState<"calls" | "archive">("calls");
   const { data: leads } = useSuspenseQuery(leadsQuery);
   const { script: sid = "automations", lead: leadId } = Route.useSearch();
   const navigate = Route.useNavigate();
   const update = useUpdate("leads");
   const script = content.scripts.find((s) => s.id === sid) ?? content.scripts[0];
-  const lead = leads.find((l) => l.id === leadId);
+  const lead = leads.find((l) => l.id === leadId && isActiveLead(l));
   const go = (p: { script?: string; lead?: string }) => void navigate({ search: (prev) => {
     const n = { ...prev, ...p }; return { ...(n.script ? { script: n.script } : {}), ...(n.lead ? { lead: n.lead } : {}) }; }, replace: true });
   if (!script) return null;
   const text = fillScript(script.body, { bedrijf: lead?.business, contact: lead?.contact, sector: lead?.sector, pijnpunt: lead?.problem, naam: "Danny", merk: "MindYourSteps" });
   const sections = text.split(/\n\n+/);
-  const open = leads.filter((l) => l.stage !== "Klant" && l.stage !== "Verloren");
+  const open = leads.filter(isActiveLead);
+  const archived = leads.filter((l) => l.archived_reason);
+  function archive(reason: ArchiveReason) {
+    if (!lead) return;
+    update.mutate({ id: lead.id, patch: archiveCall(reason, new Date().toISOString()) }, { onSuccess: () => { toast.success(`${lead.business} bewaard in het belarchief.`); go({ lead: "" }); } });
+  }
   return (
     <>
       <PageHead kicker="MindYourSteps" title="Cold calls" sub="Kies een script, kies je lead en volg de gesprekstekst." />
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Cold call weergave">
+        <Button variant={view === "calls" ? "default" : "outline"} aria-pressed={view === "calls"} onClick={() => setView("calls")}><Phone className="size-4" /> Bellijst ({open.length})</Button>
+        <Button variant={view === "archive" ? "default" : "outline"} aria-pressed={view === "archive"} onClick={() => setView("archive")}><Archive className="size-4" /> Belarchief ({archived.length})</Button>
+      </div>
+      {view === "archive" ? <CallArchive leads={leads} onRestore={(id) => { go({ lead: id }); setView("calls"); }} /> : <>
       <div className="grid gap-3 md:grid-cols-3">
         {content.scripts.map((s) => (
-          <button key={s.id} onClick={() => go({ script: s.id })} className={`panel p-4 text-left transition-colors ${s.id === script.id ? "border-ring" : "hover:border-ring/50"}`}>
+          <Button variant="outline" key={s.id} onClick={() => go({ script: s.id })} className={`h-auto flex-col items-start whitespace-normal p-4 text-left transition-colors ${s.id === script.id ? "border-ring" : "hover:border-ring/50"}`}>
             <div className="font-semibold">{s.name}</div>
             <div className="mt-1 text-xs text-muted-foreground">{s.desc}</div>
             <div className="mt-2 font-mono text-[10px] text-muted-foreground">{s.body.split(/\n\n+/).length} stappen</div>
-          </button>))}
+          </Button>))}
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <Panel title="Lead">
@@ -60,7 +75,10 @@ function ColdCalls() {
             <div className="text-muted-foreground">{[lead.contact, lead.sector, lead.stage].filter(Boolean).join(" · ")}</div>
             {lead.problem && <div className="text-xs text-muted-foreground">Pijnpunt: {lead.problem}</div>}</div>}
           <div className="mt-4 grid grid-cols-2 gap-2">{RESULTS.map((x) => (
-            <Button key={x.r} size="sm" variant="secondary" disabled={!lead} onClick={() => lead && update.mutate({ id: lead.id, patch: { ...x.patch, updated_at: new Date().toISOString() } }, { onSuccess: () => toast.success(`${lead.business}: ${x.r}`) })}>{x.r}</Button>))}</div>
+            <Button key={x.r} size="sm" variant="secondary" disabled={!lead || update.isPending} onClick={() => lead && update.mutate({ id: lead.id, patch: { ...x.patch, updated_at: new Date().toISOString() } }, { onSuccess: () => toast.success(`${lead.business}: ${x.r}`) })}>{x.r}</Button>))}
+            {(["Geen gehoor", "Geen interesse"] as const).map((reason) => <Button key={reason} size="sm" variant="outline" disabled={!lead || update.isPending} onClick={() => archive(reason)}>{reason}</Button>)}
+          </div>
+          {lead && <CallBooking key={lead.id} lead={lead} />}
         </Panel>
         <Panel title={script.name}>
           <ol className="space-y-4">{sections.map((sec, i) => { const [head, ...rest] = sec.split("\n"); return (
@@ -68,6 +86,7 @@ function ColdCalls() {
               <p className="mt-1 whitespace-pre-line text-sm leading-relaxed">{rest.join("\n")}</p></li>); })}</ol>
         </Panel>
       </div>
+      </>}
     </>
   );
 }

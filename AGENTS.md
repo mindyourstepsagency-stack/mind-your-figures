@@ -37,3 +37,5 @@ use the editor.
 - Work timer: rules in src/lib/timer.ts (tested in src/test/timer.test.ts), state in WorkTimerProvider; sessions saved to table work_sessions; WorkGate locks cockpit pages while the timer is off. Why: worked time must be trusted and synced.
 - Pipeline stage colours live in src/lib/stages.ts; MYS stage selection is the `stage` URL search param (sidebar PipelineRail links to it). Why: shareable, one source.
 - MYS sub-pages live at src/routes/_authenticated/mys_.*.tsx (/mys/...) so the sidebar rail stays; static Kennisbank/script content in src/lib/mys-content.json, rules in src/lib/klantplan.ts (tested). Why: content ported from the old dashboard, logic testable.
+- Call archives use nullable fields on leads and the shared coldcalls helpers; exclude archived rows from active pipeline surfaces. Why: contacts remain recoverable with existing owner RLS.
+- Calendar booking uses an authenticated server function, verifies the session email matches the connected primary calendar owner, checks availability, and uses a deterministic Google event ID with sendUpdates=all. Why: prevent shared-calendar abuse and duplicate invitations on retries.

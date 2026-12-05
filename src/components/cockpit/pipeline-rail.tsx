@@ -18,7 +18,7 @@ export function PipelineRail() {
       <div className="mb-2 px-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Pipeline</div>
       <ul className="space-y-0.5">
         {STAGES.map((s) => {
-          const list = leads.filter((l) => l.stage === s);
+          const list = leads.filter((l) => !l.archived_reason && l.stage === s);
           const todo = list.filter((l) => l.next_action.trim()).length;
           return (
             <li key={s}>

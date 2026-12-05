@@ -15,6 +15,13 @@
       "when": 1796210756687,
       "tag": "0001_work_sessions_and_lead_actions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796493991366,
+      "tag": "0002_lead_call_archive_and_appointments",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,3 @@
+ALTER TABLE public.leads ADD COLUMN email text, ADD COLUMN phone text, ADD COLUMN archived_reason text, ADD COLUMN archived_at timestamptz, ADD COLUMN appointment_event_id text, ADD COLUMN appointment_start timestamptz, ADD COLUMN appointment_end timestamptz;
+ALTER TABLE public.leads ADD CONSTRAINT leads_archive_reason_check CHECK (archived_reason IS NULL OR archived_reason IN ('Geen gehoor', 'Geen interesse'));
+CREATE INDEX leads_user_archive_idx ON public.leads(user_id, archived_reason);
