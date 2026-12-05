@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Cold calls: afspraken in Danny's Google Agenda met e-mailbevestiging
+- [ ] Cold calls: hercontacteerbaar archief voor geen gehoor en geen interesse
 - [x] Werktimer met aan/uit-knop, vergrendeling en 15-min stop
 - [x] Modernere pipeline + teller per fase in zijbalk met acties
 - [x] Cursus-pagina (download)
