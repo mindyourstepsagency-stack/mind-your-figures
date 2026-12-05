@@ -13,3 +13,8 @@ export function restoreCall(now: string) {
 export function isActiveLead(lead: { stage: string; archived_reason?: string | null }) {
   return !lead.archived_reason && lead.stage !== "Klant" && lead.stage !== "Verloren";
 }
+
+export function calendarInvitation(email: string) {
+  return { attendees: [{ email }], guestsCanModify: false };
+}
+export const CALENDAR_INSERT_PATH = "/calendars/primary/events?sendUpdates=all";

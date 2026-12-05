@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { archiveCall, isActiveLead, restoreCall } from "@/lib/coldcalls";
+import { archiveCall, isActiveLead, restoreCall, calendarInvitation, CALENDAR_INSERT_PATH } from "@/lib/coldcalls";
 
 describe("cold call archief", () => {
+  it("een klantafspraak vraagt een Google e-mailuitnodiging aan voor de klant", () => {
+    expect(calendarInvitation("klant@example.com").attendees).toEqual([{ email: "klant@example.com" }]);
+    expect(new URL(CALENDAR_INSERT_PATH, "https://calendar.example").searchParams.get("sendUpdates")).toBe("all");
+  });
   it("Geen gehoor bewaart de lead buiten de actieve bellijst", () => {
     const patch = archiveCall("Geen gehoor", "2026-12-05T18:05:00Z");
     expect(patch.archived_reason).toBe("Geen gehoor");

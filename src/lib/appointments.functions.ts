@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { calendarInvitation, CALENDAR_INSERT_PATH } from "./coldcalls";
 
 export const bookCallAppointment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -35,8 +36,8 @@ export const bookCallAppointment = createServerFn({ method: "POST" })
       const slot = availability?.calendars[calendar.id];
       if (!slot || slot.errors?.length) throw new Error("Beschikbaarheid kon niet worden gecontroleerd. Probeer opnieuw.");
       if (slot.busy.length) throw new Error("Je agenda is bezet op dit tijdstip. Kies een ander moment.");
-      event = await calendarRequest<{ id: string; htmlLink: string }>("/calendars/primary/events?sendUpdates=all", {
-        method: "POST", body: JSON.stringify({ id, summary: `MindYourSteps — ${lead.business}`, description: `Diagnosegesprek met ${lead.contact || lead.business}.`, start: { dateTime: data.start, timeZone: calendar.timeZone }, end: { dateTime: end, timeZone: calendar.timeZone }, attendees: [{ email: data.email }], guestsCanModify: false }),
+      event = await calendarRequest<{ id: string; htmlLink: string }>(CALENDAR_INSERT_PATH, {
+        method: "POST", body: JSON.stringify({ id, summary: `MindYourSteps — ${lead.business}`, description: `Diagnosegesprek met ${lead.contact || lead.business}.`, start: { dateTime: data.start, timeZone: calendar.timeZone }, end: { dateTime: end, timeZone: calendar.timeZone }, ...calendarInvitation(data.email) }),
       });
     }
     if (!event) throw new Error("Google heeft geen afspraak teruggegeven.");
