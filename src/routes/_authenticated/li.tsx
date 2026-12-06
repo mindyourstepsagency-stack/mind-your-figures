@@ -11,9 +11,9 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/_authenticated/li")({
   head: () => ({
     meta: [
-      { title: "Logic Investment — Hoofdcontroller" },
+      { title: "Logic Investment — Companies" },
       { name: "description", content: "Tradingjournaal en resultaten van Logic Investment." },
-      { property: "og:title", content: "Logic Investment — Hoofdcontroller" },
+      { property: "og:title", content: "Logic Investment — Companies" },
       { property: "og:description", content: "Tradingjournaal en resultaten van Logic Investment." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

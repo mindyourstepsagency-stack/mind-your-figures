@@ -11,9 +11,9 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/_authenticated/overzicht")({
   head: () => ({
     meta: [
-      { title: "Overzicht — Hoofdcontroller" },
+      { title: "Overzicht — Companies" },
       { name: "description", content: "Alle bedrijven in één cockpit: inkomsten, uitgaven en resultaat." },
-      { property: "og:title", content: "Overzicht — Hoofdcontroller" },
+      { property: "og:title", content: "Overzicht — Companies" },
       { property: "og:description", content: "Alle bedrijven in één cockpit." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -46,7 +46,7 @@ function Overview() {
 
   return (
     <>
-      <PageHead kicker="Hoofdcontroller" title="Overzicht" sub="Hoe alle bedrijven samen draaien — live bijgewerkt op elk apparaat." />
+      <PageHead kicker="Companies" title="Overzicht" sub="Hoe alle bedrijven samen draaien — live bijgewerkt op elk apparaat." />
       <div className="grid gap-4 sm:grid-cols-3">
         <Kpi label="Inkomsten totaal" value={eur(all.income)} tone="gain" />
         <Kpi label="Uitgaven totaal" value={eur(all.expense)} tone="loss" />

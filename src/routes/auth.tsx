@@ -8,10 +8,10 @@ import { fieldCls } from "@/components/cockpit/ui";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Inloggen — Hoofdcontroller" },
-      { name: "description", content: "Log in op je Hoofdcontroller-cockpit." },
-      { property: "og:title", content: "Inloggen — Hoofdcontroller" },
-      { property: "og:description", content: "Log in op je Hoofdcontroller-cockpit." },
+      { title: "Inloggen — Companies" },
+      { name: "description", content: "Log in op je Companies-omgeving." },
+      { property: "og:title", content: "Inloggen — Companies" },
+      { property: "og:description", content: "Log in op je Companies-omgeving." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -55,8 +55,8 @@ function AuthPage() {
   return (
     <div className="cockpit-bg grid min-h-screen place-items-center p-4">
       <div className="panel w-full max-w-sm p-8">
-        <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-primary">Cockpit</div>
-        <h1 className="mt-1 text-2xl font-semibold">Hoofdcontroller</h1>
+        <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-primary">Companies</div>
+        <h1 className="mt-1 text-2xl font-semibold">Companies</h1>
         <p className="mt-1 text-sm text-muted-foreground">{mode === "in" ? "Log in om je cijfers te zien." : "Maak je account aan."}</p>
         <form onSubmit={submit} className="mt-6 space-y-3">
           <label className="block text-xs text-muted-foreground">E-mail<input type="email" required className={fieldCls} value={email} onChange={(e) => setEmail(e.target.value)} /></label>

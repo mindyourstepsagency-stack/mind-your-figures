@@ -4,7 +4,7 @@ import course from "@/assets/Tradingcursus.pptx.asset.json";
 import { PageHead, Panel } from "@/components/cockpit/ui";
 
 export const Route = createFileRoute("/_authenticated/cursus")({
-  head: () => ({ meta: [{ title: "Tradingcursus — Hoofdcontroller" }, { name: "description", content: "De tradingcursus van Logic Investment downloaden." }, { property: "og:title", content: "Tradingcursus — Hoofdcontroller" }, { property: "og:description", content: "De tradingcursus van Logic Investment downloaden." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Tradingcursus — Companies" }, { name: "description", content: "De tradingcursus van Logic Investment downloaden." }, { property: "og:title", content: "Tradingcursus — Companies" }, { property: "og:description", content: "De tradingcursus van Logic Investment downloaden." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Cursus,
 });
 

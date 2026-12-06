@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { CalendarClock, GripVertical, Trash2, X } from "lucide-react";
+import { CalendarClock, Trash2, X } from "lucide-react";
 import { STAGE_COLOR } from "@/lib/stages";
 import { isActiveLead } from "@/lib/coldcalls";
 import { bookingsQuery, leadsQuery, useDelete, useLiveSync, useUpdate, type Lead } from "@/lib/data";
@@ -15,9 +14,9 @@ export const Route = createFileRoute("/_authenticated/mys")({
     typeof search["stage"] === "string" ? { stage: search["stage"] } : {},
   head: () => ({
     meta: [
-      { title: "MindYourSteps — Hoofdcontroller" },
+      { title: "MindYourSteps — Companies" },
       { name: "description", content: "Leads, pipeline en klanten van MindYourSteps." },
-      { property: "og:title", content: "MindYourSteps — Hoofdcontroller" },
+      { property: "og:title", content: "MindYourSteps — Companies" },
       { property: "og:description", content: "Leads, pipeline en klanten van MindYourSteps." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -43,19 +42,13 @@ function Mys() {
 
   return (
     <>
-      <PageHead kicker="Bedrijf 01" title="MindYourSteps" sub="Van eerste contact tot vaste klant — sleep leads door de pipeline." />
+      <PageHead kicker="Bedrijf 01" title="MindYourSteps" sub="Je resultaten en wat er nog moet gebeuren, in één oogopslag." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Kpi label="Leads" value={String(leads.length)} tone="mys" sub={`${open.length} open`} />
         <Kpi label="Klanten" value={String(clients.length)} tone="gain" sub={`${conv}% conversie`} />
         <Kpi label="Pipeline-waarde" value={eur(pipelineValue)} tone="li" />
         <Kpi label="Resultaat" value={eur(t.result)} tone={t.result >= 0 ? "gain" : "loss"} sub={`${eur(t.income)} in · ${eur(t.expense)} uit`} />
       </div>
-
-      <Panel title="Pipeline" className="mt-4">
-        <Pipeline leads={leads.filter((l) => !l.archived_reason)} />
-      </Panel>
-
-      <StageActions leads={leads.filter((l) => !l.archived_reason)} />
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Panel title="Leads per stage">
@@ -86,6 +79,15 @@ function Mys() {
         </Panel>
       </div>
 
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <Todo leads={leads.filter((l) => !l.archived_reason)} />
+        <Panel title="Pipeline">
+          <Pipeline leads={leads.filter((l) => !l.archived_reason)} />
+        </Panel>
+      </div>
+
+      <StageActions leads={leads.filter((l) => !l.archived_reason)} />
+
       <div className="mt-4"><Button asChild><Link to="/mys/klantplan" search={{}}>Nieuwe lead & klantplan</Link></Button></div>
       <LeadTable leads={leads.filter((l) => !l.archived_reason)} />
     </>
@@ -93,69 +95,58 @@ function Mys() {
 }
 
 function Pipeline({ leads }: { leads: Lead[] }) {
-  const update = useUpdate("leads");
   const navigate = Route.useNavigate();
   const { stage: active } = Route.useSearch();
-  const [over, setOver] = useState<string | null>(null);
+  const max = Math.max(1, ...STAGES.map((s) => leads.filter((l) => l.stage === s).length));
   return (
-    <div className="grid auto-cols-[minmax(13rem,1fr)] grid-flow-col gap-3 overflow-x-auto pb-2">
+    <ul className="space-y-1.5">
       {STAGES.map((s) => {
         const items = leads.filter((l) => l.stage === s);
         const value = items.reduce((t, l) => t + Number(l.value), 0);
         const color = STAGE_COLOR[s];
         return (
-          <div
-            key={s}
-            onDragOver={(e) => { e.preventDefault(); setOver(s); }}
-            onDragLeave={() => setOver(null)}
-            onDrop={(e) => {
-              e.preventDefault(); setOver(null);
-              const id = e.dataTransfer.getData("text/plain");
-              if (id) update.mutate({ id, patch: { stage: s, updated_at: new Date().toISOString() } });
-            }}
-            className={`flex min-h-56 flex-col rounded-xl border p-2.5 transition-all ${over === s ? "scale-[1.01] border-ring" : active === s ? "border-ring/60" : "border-border/60"}`}
-            style={{ background: `linear-gradient(180deg, color-mix(in oklab, ${color} 14%, transparent), transparent 55%)` }}
-          >
+          <li key={s}>
             <button
               onClick={() => void navigate({ search: { stage: s }, hash: "acties" })}
-              className="mb-3 flex items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-background/40"
+              className={`grid w-full grid-cols-[6rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent ${active === s ? "bg-accent" : ""}`}
             >
-              <span className="size-2.5 rounded-full shadow-[0_0_10px_currentColor]" style={{ background: color, color }} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold">{s}</span>
-                <span className="block font-mono text-[10px] text-muted-foreground">{value ? eur(value) : "—"}</span>
+              <span className="truncate font-medium">{s}</span>
+              <span className="h-2 overflow-hidden rounded-full bg-muted">
+                <span className="block h-full rounded-full transition-all" style={{ width: `${(items.length / max) * 100}%`, background: color }} />
               </span>
-              <span className="grid size-7 place-items-center rounded-full font-mono text-xs font-bold" style={{ background: `color-mix(in oklab, ${color} 25%, transparent)`, color }}>{items.length}</span>
+              <span className="font-mono text-xs tabular-nums text-muted-foreground"><span className="text-foreground">{items.length}</span>{value ? ` · ${eur(value)}` : ""}</span>
             </button>
-            <div className="flex flex-1 flex-col gap-2">
-              {items.length === 0 && <div className="grid flex-1 place-items-center rounded-lg border border-dashed border-border/70 text-xs text-muted-foreground">Sleep hierheen</div>}
-              {items.map((l) => (
-                <div
-                  key={l.id}
-                  draggable
-                  onDragStart={(e) => e.dataTransfer.setData("text/plain", l.id)}
-                  className="group cursor-grab rounded-lg border border-border/70 bg-card/90 p-2.5 text-sm shadow-sm transition-all hover:-translate-y-0.5 hover:border-ring/50 hover:shadow-lg active:cursor-grabbing"
-                  style={{ boxShadow: `inset 3px 0 0 ${color}` }}
-                >
-                  <div className="flex items-start gap-1">
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-medium">{l.business}</div>
-                      <div className="truncate text-xs text-muted-foreground">{l.service}{Number(l.value) ? ` · ${eur(Number(l.value))}` : ""}</div>
-                    </div>
-                    <GripVertical className="size-4 shrink-0 text-muted-foreground/50" />
-                  </div>
-                  {l.next_action && (
-                    <div className="mt-2 flex items-center gap-1 truncate rounded-md bg-background/60 px-1.5 py-1 text-[11px] text-alg">
-                      <CalendarClock className="size-3 shrink-0" /><span className="truncate">{l.next_action}</span>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
+  );
+}
+
+function Todo({ leads }: { leads: Lead[] }) {
+  const today = new Date().toISOString().slice(0, 10);
+  const list = leads.filter((l) => l.next_action.trim() && l.stage !== "Klant" && l.stage !== "Verloren")
+    .sort((a, b) => (a.next_action_date ?? "9999").localeCompare(b.next_action_date ?? "9999"));
+  return (
+    <Panel title={`Wat moet er nog gebeuren (${list.length})`}>
+      {list.length === 0 && <p className="py-4 text-sm text-muted-foreground">Geen open acties. Zet een volgende actie bij een lead via de pipeline.</p>}
+      <ul className="divide-y divide-border">
+        {list.slice(0, 8).map((l) => {
+          const late = l.next_action_date && l.next_action_date < today;
+          return (
+            <li key={l.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2.5">
+              <div className="min-w-0">
+                <div className="truncate text-sm font-medium">{l.next_action}</div>
+                <div className="truncate text-xs text-muted-foreground">{l.business} · {l.stage}</div>
+              </div>
+              <span className={`flex items-center gap-1 font-mono text-xs ${late ? "text-loss" : "text-muted-foreground"}`}>
+                <CalendarClock className="size-3.5" />{l.next_action_date ?? "geen datum"}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </Panel>
   );
 }
 
