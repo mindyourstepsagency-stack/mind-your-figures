@@ -8,3 +8,6 @@
 - [x] Klantplan, Kennisbank (doorzoekbaar) en Cold call scripts
 - [ ] Overige tabbladen uit het oude MYS-dashboard (Sales traject, Agenda, GoHighLevel, n8n, Campagnes) — wacht op Danny's keuze welke eerst
 - [ ] Overige Logic Investment-tabbladen (Kalender, Verslag, Markten & Nieuws, Strategietester, Rekenmachines, Mentor Framework) — wacht op keuze
+
+- [x] Leadinvoer en volledig klantplan samen opslaan, teruglezen en gebruiken bij Cold calls
+- [x] MYS-volgorde Klantplan → Cold calls → Kennisbank, zonder nummering

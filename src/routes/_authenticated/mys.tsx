@@ -1,12 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { CalendarClock, GripVertical, Trash2, X } from "lucide-react";
 import { STAGE_COLOR } from "@/lib/stages";
 import { isActiveLead } from "@/lib/coldcalls";
-import { bookingsQuery, leadsQuery, useDelete, useInsert, useLiveSync, useUpdate, type Lead } from "@/lib/data";
-import { SERVICES, SOURCES, STAGES, eur, totals } from "@/lib/finance";
+import { bookingsQuery, leadsQuery, useDelete, useLiveSync, useUpdate, type Lead } from "@/lib/data";
+import { SOURCES, STAGES, eur, totals } from "@/lib/finance";
 import { Kpi, PageHead, Panel, fieldCls } from "@/components/cockpit/ui";
 import { Button } from "@/components/ui/button";
 
@@ -86,7 +86,7 @@ function Mys() {
         </Panel>
       </div>
 
-      <LeadForm />
+      <div className="mt-4"><Button asChild><Link to="/mys/klantplan" search={{}}>Nieuwe lead & klantplan</Link></Button></div>
       <LeadTable leads={leads.filter((l) => !l.archived_reason)} />
     </>
   );
@@ -216,34 +216,6 @@ function StageActions({ leads }: { leads: Lead[] }) {
   );
 }
 
-function LeadForm() {
-  const insert = useInsert("leads");
-  const empty = { business: "", contact: "", sector: "", source: "Instagram", stage: "Prospect", service: "Website", problem: "", value: "", next_action: "" };
-  const [f, setF] = useState(empty);
-  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    if (!f.business.trim()) return;
-    insert.mutate({ ...f, value: parseFloat(f.value) || 0 }, { onSuccess: () => setF(empty) });
-  }
-  return (
-    <Panel title="Lead toevoegen" className="mt-4">
-      <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="text-xs text-muted-foreground">Bedrijf *<input required className={fieldCls} value={f.business} onChange={set("business")} /></label>
-        <label className="text-xs text-muted-foreground">Contactpersoon<input className={fieldCls} value={f.contact} onChange={set("contact")} /></label>
-        <label className="text-xs text-muted-foreground">Sector<input className={fieldCls} value={f.sector} onChange={set("sector")} /></label>
-        <label className="text-xs text-muted-foreground">Waarde (€)<input type="number" min="0" className={fieldCls} value={f.value} onChange={set("value")} /></label>
-        <label className="text-xs text-muted-foreground">Bron<select className={fieldCls} value={f.source} onChange={set("source")}>{SOURCES.map((s) => <option key={s}>{s}</option>)}</select></label>
-        <label className="text-xs text-muted-foreground">Stage<select className={fieldCls} value={f.stage} onChange={set("stage")}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select></label>
-        <label className="text-xs text-muted-foreground">Dienst<select className={fieldCls} value={f.service} onChange={set("service")}>{SERVICES.map((s) => <option key={s}>{s}</option>)}</select></label>
-        <label className="text-xs text-muted-foreground">Probleem<input className={fieldCls} value={f.problem} onChange={set("problem")} /></label>
-        <label className="text-xs text-muted-foreground sm:col-span-2 lg:col-span-4">Volgende actie<input className={fieldCls} value={f.next_action} onChange={set("next_action")} placeholder="bv. bellen voor diagnosegesprek" /></label>
-        <Button type="submit" disabled={insert.isPending} className="sm:col-span-2 lg:col-span-4 lg:w-48">Lead opslaan</Button>
-      </form>
-    </Panel>
-  );
-}
-
 function LeadTable({ leads }: { leads: Lead[] }) {
   const update = useUpdate("leads");
   const del = useDelete("leads");
@@ -258,7 +230,7 @@ function LeadTable({ leads }: { leads: Lead[] }) {
             {leads.length === 0 && <tr><td colSpan={7} className="py-6 text-center text-muted-foreground">Nog geen leads.</td></tr>}
             {leads.map((l) => (
               <tr key={l.id} className="border-t border-border">
-                <td className="py-2 font-medium">{l.business}<div className="text-xs text-muted-foreground">{l.sector}</div></td>
+                <td className="py-2 font-medium"><Link to="/mys/klantplan" search={{ lead: l.id }} className="hover:text-primary">{l.business}</Link><div className="text-xs text-muted-foreground">{l.sector}</div></td>
                 <td>{l.contact}</td><td>{l.source}</td><td>{l.service}</td>
                 <td className="max-w-56 truncate text-muted-foreground">{l.problem}</td>
                 <td>

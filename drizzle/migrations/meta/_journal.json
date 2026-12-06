@@ -22,6 +22,13 @@
       "when": 1796493991366,
       "tag": "0002_lead_call_archive_and_appointments",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796570313790,
+      "tag": "0003_lead_client_plan",
+      "breakpoints": true
     }
   ]
 }

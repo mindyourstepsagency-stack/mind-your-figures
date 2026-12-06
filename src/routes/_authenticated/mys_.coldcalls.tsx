@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useState } from "react";
@@ -8,6 +8,7 @@ import { leadsQuery, useUpdate, useLiveSync } from "@/lib/data";
 import { archiveCall, isActiveLead, type ArchiveReason } from "@/lib/coldcalls";
 import { CallBooking } from "@/components/cockpit/call-booking";
 import { CallArchive } from "@/components/cockpit/call-archive";
+import { readLeadPlan } from "@/lib/lead-plan";
 import { fillScript } from "@/lib/klantplan";
 import { PageHead, Panel, fieldCls } from "@/components/cockpit/ui";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,7 @@ function ColdCalls() {
     const n = { ...prev, ...p }; return { ...(n.script ? { script: n.script } : {}), ...(n.lead ? { lead: n.lead } : {}) }; }, replace: true });
   if (!script) return null;
   const text = fillScript(script.body, { bedrijf: lead?.business, contact: lead?.contact, sector: lead?.sector, pijnpunt: lead?.problem, naam: "Danny", merk: "MindYourSteps" });
+  const clientPlan = readLeadPlan(lead?.client_plan);
   const sections = text.split(/\n\n+/);
   const open = leads.filter(isActiveLead);
   const archived = leads.filter((l) => l.archived_reason);
@@ -78,6 +80,10 @@ function ColdCalls() {
             <Button key={x.r} size="sm" variant="secondary" disabled={!lead || update.isPending} onClick={() => lead && update.mutate({ id: lead.id, patch: { ...x.patch, updated_at: new Date().toISOString() } }, { onSuccess: () => toast.success(`${lead.business}: ${x.r}`) })}>{x.r}</Button>))}
             {(["Geen gehoor", "Geen interesse"] as const).map((reason) => <Button key={reason} size="sm" variant="outline" disabled={!lead || update.isPending} onClick={() => archive(reason)}>{reason}</Button>)}
           </div>
+          {lead && <div className="mt-4 border-t border-border pt-4">
+            <Button variant="outline" size="sm" asChild><Link to="/mys/klantplan" search={{ lead: lead.id }}>Klantplan bekijken</Link></Button>
+            {clientPlan && <details className="mt-3 text-sm"><summary className="cursor-pointer text-primary">Bewaard klantplan</summary><p className="mt-2 whitespace-pre-line break-words text-muted-foreground">{clientPlan.plan.text}</p></details>}
+          </div>}
           {lead && <CallBooking key={lead.id} lead={lead} />}
         </Panel>
         <Panel title={script.name}>

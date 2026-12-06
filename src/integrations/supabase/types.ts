@@ -56,6 +56,7 @@ export type Database = {
           archived_at: string | null
           archived_reason: string | null
           business: string
+          client_plan: Json | null
           contact: string | null
           created_at: string
           email: string | null
@@ -81,6 +82,7 @@ export type Database = {
           archived_at?: string | null
           archived_reason?: string | null
           business: string
+          client_plan?: Json | null
           contact?: string | null
           created_at?: string
           email?: string | null
@@ -105,6 +107,7 @@ export type Database = {
           archived_at?: string | null
           archived_reason?: string | null
           business?: string
+          client_plan?: Json | null
           contact?: string | null
           created_at?: string
           email?: string | null

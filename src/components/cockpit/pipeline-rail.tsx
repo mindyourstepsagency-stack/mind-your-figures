@@ -10,7 +10,7 @@ export function PipelineRail() {
   return (
     <div className="space-y-5">
       <ul className="space-y-0.5">
-        {([["/mys/klantplan", "Klantplan"], ["/mys/kennisbank", "Kennisbank"], ["/mys/coldcalls", "Cold calls"]] as const).map(([to, label]) => (
+        {([["/mys/klantplan", "Leads & klantplan"], ["/mys/coldcalls", "Cold calls"], ["/mys/kennisbank", "Kennisbank"]] as const).map(([to, label]) => (
           <li key={to}><Link to={to} className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-foreground" activeProps={{ className: "bg-sidebar-accent !text-foreground" }}>{label}</Link></li>
         ))}
       </ul>
