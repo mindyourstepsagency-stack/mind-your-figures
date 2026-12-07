@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { LiveDot } from "@/components/cockpit/ui";
 import { WorkGate, WorkTimerProvider, WorkTimerWidget } from "@/components/cockpit/work-timer";
 import { PipelineRail } from "@/components/cockpit/pipeline-rail";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -31,7 +32,9 @@ function Layout() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(true);
   const inMys = pathname.startsWith("/mys");
-  const nav = inMys ? NAV.filter((n) => n.to === "/mys") : NAV;
+  const inLi = pathname === "/li" || pathname.startsWith("/li/");
+  const company = inMys ? NAV.find((n) => n.to === "/mys") : inLi ? NAV.find((n) => n.to === "/li") : undefined;
+  const nav = company ? [company] : NAV;
   async function signOut() {
     await qc.cancelQueries();
     qc.clear();
@@ -42,17 +45,17 @@ function Layout() {
     <WorkTimerProvider>
     <div className={`cockpit-bg min-h-screen md:grid ${open ? "md:grid-cols-[240px_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)]"}`}>
       {!open && (
-      <button onClick={() => setOpen(true)} aria-label="Zijkolom openen" className="fixed left-3 top-3 z-40 hidden rounded-md border border-border bg-sidebar p-2 text-muted-foreground hover:text-foreground md:block"><PanelLeftOpen className="size-4" /></button>
+      <Button variant="outline" size="icon" onClick={() => setOpen(true)} aria-label="Zijkolom openen" title="Zijkolom openen" className="fixed left-3 top-3 z-40 hidden bg-sidebar text-muted-foreground hover:text-foreground md:flex"><PanelLeftOpen className="size-4" /></Button>
     )}
       <aside className={`${open ? "" : "md:hidden "}sticky top-0 z-30 flex gap-1 overflow-x-auto md:overflow-y-auto border-b border-sidebar-border bg-sidebar/90 p-3 backdrop-blur md:h-screen md:flex-col md:border-b-0 md:border-r md:p-4`}>
         <div className="mb-6 hidden items-start justify-between gap-2 px-2 md:flex">
           <div className="min-w-0">
-            <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-primary">{inMys ? "Bedrijf" : "Companies"}</div>
-            <div className="truncate text-lg font-semibold">{inMys ? "MindYourSteps" : "Alle bedrijven"}</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-primary">{company ? "Bedrijf" : "Companies"}</div>
+            <div className="truncate text-lg font-semibold">{company ? company.label : "Alle bedrijven"}</div>
           </div>
-          <button onClick={() => setOpen(false)} aria-label="Zijkolom sluiten" className="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"><PanelLeftClose className="size-4" /></button>
+          <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Zijkolom sluiten" title="Zijkolom sluiten" className="size-7 shrink-0 text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"><PanelLeftClose className="size-4" /></Button>
         </div>
-        {inMys && (
+        {company && (
           <Link to="/overzicht" className="flex items-center gap-3 whitespace-nowrap rounded-md px-3 py-2 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3.5" /> Alle bedrijven</Link>
         )}
         {nav.map((n) => (
