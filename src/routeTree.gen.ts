@@ -16,9 +16,14 @@ import { Route as AuthenticatedCursusRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedLiRouteImport } from './routes/_authenticated/li'
 import { Route as AuthenticatedMysRouteImport } from './routes/_authenticated/mys'
 import { Route as AuthenticatedOverzichtRouteImport } from './routes/_authenticated/overzicht'
+import { Route as ApiCompanyChatRouteImport } from './routes/api/company-chat'
+import { Route as AuthenticatedLiAiRouteImport } from './routes/_authenticated/li_.ai'
+import { Route as AuthenticatedMysAiRouteImport } from './routes/_authenticated/mys_.ai'
 import { Route as AuthenticatedMysColdcallsRouteImport } from './routes/_authenticated/mys_.coldcalls'
 import { Route as AuthenticatedMysKennisbankRouteImport } from './routes/_authenticated/mys_.kennisbank'
 import { Route as AuthenticatedMysKlantplanRouteImport } from './routes/_authenticated/mys_.klantplan'
+import { Route as AuthenticatedLiAiThreadIdRouteImport } from './routes/_authenticated/li_.ai_.$threadId'
+import { Route as AuthenticatedMysAiThreadIdRouteImport } from './routes/_authenticated/mys_.ai_.$threadId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,6 +59,21 @@ const AuthenticatedOverzichtRoute = AuthenticatedOverzichtRouteImport.update({
   path: '/overzicht',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiCompanyChatRoute = ApiCompanyChatRouteImport.update({
+  id: '/api/company-chat',
+  path: '/api/company-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedLiAiRoute = AuthenticatedLiAiRouteImport.update({
+  id: '/li_/ai',
+  path: '/li/ai',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMysAiRoute = AuthenticatedMysAiRouteImport.update({
+  id: '/mys_/ai',
+  path: '/mys/ai',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedMysColdcallsRoute =
   AuthenticatedMysColdcallsRouteImport.update({
     id: '/mys_/coldcalls',
@@ -72,6 +92,18 @@ const AuthenticatedMysKlantplanRoute =
     path: '/mys/klantplan',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedLiAiThreadIdRoute =
+  AuthenticatedLiAiThreadIdRouteImport.update({
+    id: '/li_/ai_/$threadId',
+    path: '/li/ai/$threadId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMysAiThreadIdRoute =
+  AuthenticatedMysAiThreadIdRouteImport.update({
+    id: '/mys_/ai_/$threadId',
+    path: '/mys/ai/$threadId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,9 +112,14 @@ export interface FileRoutesByFullPath {
   '/li': typeof AuthenticatedLiRoute
   '/mys': typeof AuthenticatedMysRoute
   '/overzicht': typeof AuthenticatedOverzichtRoute
+  '/api/company-chat': typeof ApiCompanyChatRoute
+  '/li/ai': typeof AuthenticatedLiAiRoute
+  '/mys/ai': typeof AuthenticatedMysAiRoute
   '/mys/coldcalls': typeof AuthenticatedMysColdcallsRoute
   '/mys/kennisbank': typeof AuthenticatedMysKennisbankRoute
   '/mys/klantplan': typeof AuthenticatedMysKlantplanRoute
+  '/li/ai/$threadId': typeof AuthenticatedLiAiThreadIdRoute
+  '/mys/ai/$threadId': typeof AuthenticatedMysAiThreadIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,9 +128,14 @@ export interface FileRoutesByTo {
   '/li': typeof AuthenticatedLiRoute
   '/mys': typeof AuthenticatedMysRoute
   '/overzicht': typeof AuthenticatedOverzichtRoute
+  '/api/company-chat': typeof ApiCompanyChatRoute
+  '/li/ai': typeof AuthenticatedLiAiRoute
+  '/mys/ai': typeof AuthenticatedMysAiRoute
   '/mys/coldcalls': typeof AuthenticatedMysColdcallsRoute
   '/mys/kennisbank': typeof AuthenticatedMysKennisbankRoute
   '/mys/klantplan': typeof AuthenticatedMysKlantplanRoute
+  '/li/ai/$threadId': typeof AuthenticatedLiAiThreadIdRoute
+  '/mys/ai/$threadId': typeof AuthenticatedMysAiThreadIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,9 +146,14 @@ export interface FileRoutesById {
   '/_authenticated/li': typeof AuthenticatedLiRoute
   '/_authenticated/mys': typeof AuthenticatedMysRoute
   '/_authenticated/overzicht': typeof AuthenticatedOverzichtRoute
+  '/api/company-chat': typeof ApiCompanyChatRoute
+  '/_authenticated/li_/ai': typeof AuthenticatedLiAiRoute
+  '/_authenticated/mys_/ai': typeof AuthenticatedMysAiRoute
   '/_authenticated/mys_/coldcalls': typeof AuthenticatedMysColdcallsRoute
   '/_authenticated/mys_/kennisbank': typeof AuthenticatedMysKennisbankRoute
   '/_authenticated/mys_/klantplan': typeof AuthenticatedMysKlantplanRoute
+  '/_authenticated/li_/ai_/$threadId': typeof AuthenticatedLiAiThreadIdRoute
+  '/_authenticated/mys_/ai_/$threadId': typeof AuthenticatedMysAiThreadIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,9 +164,14 @@ export interface FileRouteTypes {
     | '/li'
     | '/mys'
     | '/overzicht'
+    | '/api/company-chat'
+    | '/li/ai'
+    | '/mys/ai'
     | '/mys/coldcalls'
     | '/mys/kennisbank'
     | '/mys/klantplan'
+    | '/li/ai/$threadId'
+    | '/mys/ai/$threadId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,9 +180,14 @@ export interface FileRouteTypes {
     | '/li'
     | '/mys'
     | '/overzicht'
+    | '/api/company-chat'
+    | '/li/ai'
+    | '/mys/ai'
     | '/mys/coldcalls'
     | '/mys/kennisbank'
     | '/mys/klantplan'
+    | '/li/ai/$threadId'
+    | '/mys/ai/$threadId'
   id:
     | '__root__'
     | '/'
@@ -140,15 +197,21 @@ export interface FileRouteTypes {
     | '/_authenticated/li'
     | '/_authenticated/mys'
     | '/_authenticated/overzicht'
+    | '/api/company-chat'
+    | '/_authenticated/li_/ai'
+    | '/_authenticated/mys_/ai'
     | '/_authenticated/mys_/coldcalls'
     | '/_authenticated/mys_/kennisbank'
     | '/_authenticated/mys_/klantplan'
+    | '/_authenticated/li_/ai_/$threadId'
+    | '/_authenticated/mys_/ai_/$threadId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiCompanyChatRoute: typeof ApiCompanyChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -202,6 +265,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOverzichtRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/company-chat': {
+      id: '/api/company-chat'
+      path: '/api/company-chat'
+      fullPath: '/api/company-chat'
+      preLoaderRoute: typeof ApiCompanyChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/li_/ai': {
+      id: '/_authenticated/li_/ai'
+      path: '/li/ai'
+      fullPath: '/li/ai'
+      preLoaderRoute: typeof AuthenticatedLiAiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mys_/ai': {
+      id: '/_authenticated/mys_/ai'
+      path: '/mys/ai'
+      fullPath: '/mys/ai'
+      preLoaderRoute: typeof AuthenticatedMysAiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/mys_/coldcalls': {
       id: '/_authenticated/mys_/coldcalls'
       path: '/mys/coldcalls'
@@ -223,6 +307,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMysKlantplanRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/li_/ai_/$threadId': {
+      id: '/_authenticated/li_/ai_/$threadId'
+      path: '/li/ai/$threadId'
+      fullPath: '/li/ai/$threadId'
+      preLoaderRoute: typeof AuthenticatedLiAiThreadIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mys_/ai_/$threadId': {
+      id: '/_authenticated/mys_/ai_/$threadId'
+      path: '/mys/ai/$threadId'
+      fullPath: '/mys/ai/$threadId'
+      preLoaderRoute: typeof AuthenticatedMysAiThreadIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -231,9 +329,13 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLiRoute: typeof AuthenticatedLiRoute
   AuthenticatedMysRoute: typeof AuthenticatedMysRoute
   AuthenticatedOverzichtRoute: typeof AuthenticatedOverzichtRoute
+  AuthenticatedLiAiRoute: typeof AuthenticatedLiAiRoute
+  AuthenticatedMysAiRoute: typeof AuthenticatedMysAiRoute
   AuthenticatedMysColdcallsRoute: typeof AuthenticatedMysColdcallsRoute
   AuthenticatedMysKennisbankRoute: typeof AuthenticatedMysKennisbankRoute
   AuthenticatedMysKlantplanRoute: typeof AuthenticatedMysKlantplanRoute
+  AuthenticatedLiAiThreadIdRoute: typeof AuthenticatedLiAiThreadIdRoute
+  AuthenticatedMysAiThreadIdRoute: typeof AuthenticatedMysAiThreadIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -241,9 +343,13 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLiRoute: AuthenticatedLiRoute,
   AuthenticatedMysRoute: AuthenticatedMysRoute,
   AuthenticatedOverzichtRoute: AuthenticatedOverzichtRoute,
+  AuthenticatedLiAiRoute: AuthenticatedLiAiRoute,
+  AuthenticatedMysAiRoute: AuthenticatedMysAiRoute,
   AuthenticatedMysColdcallsRoute: AuthenticatedMysColdcallsRoute,
   AuthenticatedMysKennisbankRoute: AuthenticatedMysKennisbankRoute,
   AuthenticatedMysKlantplanRoute: AuthenticatedMysKlantplanRoute,
+  AuthenticatedLiAiThreadIdRoute: AuthenticatedLiAiThreadIdRoute,
+  AuthenticatedMysAiThreadIdRoute: AuthenticatedMysAiThreadIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -253,6 +359,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiCompanyChatRoute: ApiCompanyChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

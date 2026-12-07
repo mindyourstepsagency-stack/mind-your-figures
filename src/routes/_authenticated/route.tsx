@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, redirect, useLocation, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, GraduationCap, Gauge, LineChart, LogOut, PanelLeftClose, PanelLeftOpen, Sparkles } from "lucide-react";
+import { ArrowLeft, GraduationCap, Gauge, LineChart, LogOut, MessageSquare, PanelLeftClose, PanelLeftOpen, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { LiveDot } from "@/components/cockpit/ui";
 import { WorkGate, WorkTimerProvider, WorkTimerWidget } from "@/components/cockpit/work-timer";
@@ -69,6 +69,7 @@ function Layout() {
             {n.label}
           </Link>
         ))}
+        {company && <Link to={inMys ? "/mys/ai" : "/li/ai"} className="flex items-center gap-3 whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-foreground" activeProps={{ className: "bg-sidebar-accent !text-foreground" }}><MessageSquare className="size-4 shrink-0" /> AI-assistent</Link>}
         <div className="mt-6 hidden space-y-5 md:block">
           <WorkTimerWidget />
           {inMys && <PipelineRail />}

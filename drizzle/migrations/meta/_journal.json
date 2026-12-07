@@ -29,6 +29,13 @@
       "when": 1796570313790,
       "tag": "0003_lead_client_plan",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796640572405,
+      "tag": "0004_company_ai_conversations",
+      "breakpoints": true
     }
   ]
 }

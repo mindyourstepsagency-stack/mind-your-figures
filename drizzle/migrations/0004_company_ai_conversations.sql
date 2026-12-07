@@ -1,0 +1,12 @@
+CREATE TABLE public.ai_threads (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, company text NOT NULL CHECK (company IN ('mys','li')), title text NOT NULL DEFAULT 'Nieuw gesprek', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.ai_threads TO authenticated;
+GRANT ALL ON public.ai_threads TO service_role;
+ALTER TABLE public.ai_threads ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own threads" ON public.ai_threads FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+CREATE TABLE public.ai_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, thread_id uuid NOT NULL REFERENCES public.ai_threads(id) ON DELETE CASCADE, role text NOT NULL CHECK (role IN ('user','assistant')), parts jsonb NOT NULL DEFAULT '[]'::jsonb, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.ai_messages TO authenticated;
+GRANT ALL ON public.ai_messages TO service_role;
+ALTER TABLE public.ai_messages ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own messages" ON public.ai_messages FOR ALL TO authenticated USING (user_id = auth.uid() AND EXISTS (SELECT 1 FROM public.ai_threads t WHERE t.id = thread_id AND t.user_id = auth.uid())) WITH CHECK (user_id = auth.uid() AND EXISTS (SELECT 1 FROM public.ai_threads t WHERE t.id = thread_id AND t.user_id = auth.uid()));
+CREATE INDEX ai_threads_owner_company ON public.ai_threads(user_id, company, created_at DESC);
+CREATE INDEX ai_messages_thread ON public.ai_messages(thread_id, created_at);
