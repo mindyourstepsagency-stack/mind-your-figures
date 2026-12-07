@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Bedrijfsspecifieke AI-chat voor MindYourSteps en Logic Investment — wacht op keuze voor gesprekstype en bewaren
 - [x] Cold calls: plannen in gekoppelde Google Agenda met e-mailuitnodiging; eigenaarcontrole getest
 - [x] Cold calls: hercontacteerbaar archief voor geen gehoor en geen interesse
 - [ ] Afspraak en ontvangen Google-uitnodiging volledig controleren — wacht op Danny's toestemming voor een echte testafspraak en ontvanger
